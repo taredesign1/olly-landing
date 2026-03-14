@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Olly Soft Drink</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Smooth scrolling */
+html{ scroll-behavior: smooth; }
+
+/* Body and container */
+body{ margin:0; font-family:'Poppins',sans-serif; color:#333; text-align:center; }
+.container{ width:90%; max-width:1100px; margin:auto; }
+
+/* Navigation */
+nav{ background:#e60012; color:white; padding:15px 0; position:sticky; top:0; z-index:100; }
+nav .logo{ font-size:24px; font-weight:bold; }
+nav ul{ list-style:none; padding:0; margin:10px 0 0 0; }
+nav ul li{ display:inline-block; margin:0 15px; }
+nav ul li a{ color:white; text-decoration:none; font-weight:500; }
+nav ul li a:hover{ text-decoration:underline; }
+
+/* HERO SECTION */
+.hero{
+  background:linear-gradient(120deg,#e60012,#ff6600);
+  color:white;
+  padding:120px 20px;
+  position:relative;
+  overflow:hidden;
+}
+.hero h1{ font-size:60px; margin-bottom:10px; }
+.hero p{ font-size:22px; }
+
+/* Splash shapes */
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-150px; left:-120px;
+  width:500px; height:500px;
+  background:rgba(255,255,255,0.15);
+  border-radius:50%;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  bottom:-150px; right:-120px;
+  width:500px; height:500px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;
+}
+
+/* Buttons */
+.btn{
+  display:inline-block;
+  padding:14px 28px;
+  background:#ffd400;
+  color:black;
+  font-weight:bold;
+  border-radius:5px;
+  text-decoration:none;
+  margin-top:20px;
+  transition:0.3s;
+}
+.btn:hover{ background:white; color:#e60012; }
+
+/* Floating bottle */
+.bottle{
+  width:180px;
+  margin-top:30px;
+  animation:floatBottle 4s ease-in-out infinite;
+}
+@keyframes floatBottle{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+
+/* Bubble animation */
+.bubbles{
+  position:absolute;
+  bottom:0;
+  width:100%;
+}
+.bubbles span{
+  display:inline-block;
+  width:20px;
+  height:20px;
+  background:white;
+  border-radius:50%;
+  margin:10px;
+  animation:bubble 8s linear infinite;
+}
+@keyframes bubble{
+  0%{transform:translateY(0);opacity:0.6;}
+  100%{transform:translateY(-300px);opacity:0;}
+}
+
+/* Product section */
+.product{ padding:80px 20px; }
+.product img{ width:220px; margin-top:20px; }
+
+/* Features section */
+.features{ background:#f4f4f4; padding:80px 20px; }
+.feature-grid{ display:flex; flex-wrap:wrap; justify-content:center; }
+.feature-box{
+  background:white;
+  width:260px;
+  margin:15px;
+  padding:30px;
+  border-radius:10px;
+  transition:0.3s;
+}
+.feature-box:hover{
+  transform:translateY(-10px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Flavor slider with arrows */
+.flavors{ padding:80px 20px; }
+.slider-container{
+  position:relative;
+  width:80%;
+  max-width:800px;
+  margin:auto;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.slider-track{
+  display:flex;
+  transition: transform 0.5s ease-in-out;
+}
+.slide{
+  min-width:100%;
+  flex-shrink:0;
+  padding:40px;
+  font-size:28px;
+  color:white;
+  background:#ff3300;
+  border-radius:10px;
+  margin:0 5px;
+  text-align:center;
+}
+.arrow{
+  background:rgba(0,0,0,0.3);
+  color:white;
+  border:none;
+  font-size:30px;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:10;
+  user-select:none;
+}
+.arrow.left{ left:0; }
+.arrow.right{ right:0; }
+.arrow:hover{ background:rgba(0,0,0,0.6); }
+
+/* Gallery */
+.gallery{ background:#f4f4f4; padding:80px 20px; }
+.gallery img{ width:220px; margin:10px; border-radius:10px; }
+
+/* CTA */
+.cta{ background:#e60012; color:white; padding:100px 20px; }
+.cta h2{ font-size:40px; }
+
+/* Footer */
+footer{ background:#222; color:white; padding:30px; font-size:14px; }
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{ font-size:40px; }
+  .feature-grid{ flex-direction:column; align-items:center; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <div class="logo">Olly Drink</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <h1>Olly Soft Drink</h1>
+  <p>Feel the Spark. Taste the Refreshment.</p>
+  <a class="btn" href="#product">Explore Product</a>
+  <br>
+  <img class="bottle" src="https://cdn-icons-png.flaticon.com/512/2738/2738730.png">
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- Product Section -->
+<section id="product" class="product container">
+  <h2>Our Signature Drink</h2>
+  <p>Olly Soft Drink delivers a bold refreshing taste with sparkling bubbles. Perfect for hot days and celebrations.</p>
+  <img src="https://cdn-icons-png.flaticon.com/512/2738/2738730.png">
+  <br><br>
+  <a class="btn" href="#flavors">See Flavors</a>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+  <h2>Why Choose Olly?</h2>
+  <div class="feature-grid">
+    <div class="feature-box"><h3>Refreshing Taste</h3><p>Cool sparkling flavor that refreshes instantly.</p></div>
+    <div class="feature-box"><h3>Natural Ingredients</h3><p>Made with quality ingredients.</p></div>
+    <div class="feature-box"><h3>Perfect for Summer</h3><p>The best drink for sunny days.</p></div>
+  </div>
+</section>
+
+<!-- Flavors Slider -->
+<section id="flavors" class="flavors">
+  <h2>Available Flavors</h2>
+  <div class="slider-container">
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+    <div class="slider-track">
+      <div class="slide">Classic Cola</div>
+      <div class="slide">Orange Burst</div>
+      <div class="slide">Lemon Fresh</div>
+      <div class="slide">Berry Chill</div>
+    </div>
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery">
+  <h2>Moments with Olly</h2>
+  <img src="https://images.unsplash.com/photo-1622483767028-3f66f34b6a21">
+  <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+  <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e">
+</section>
+
+<!-- Call to Action -->
+<section id="contact" class="cta">
+  <h2>Ready to Feel the Spark?</h2>
+  <p>Grab your Olly Soft Drink today!</p>
+  <a class="btn" href="#home">Back to Top</a>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>ceo betelehem moges</p>
+  <p>+251943314117</p>
+  <p>© 2026 Olly Soft Drink</p>
+  <p>Follow us: Facebook | Instagram | Twitter</p>
+</footer>
+
+<!-- Flavor Slider Script -->
+<script>
+let currentIndex = 0;
+function showSlide(index){
+  const slides = document.querySelectorAll('.slider-track .slide');
+  const track = document.querySelector('.slider-track');
+  if(index < 0) currentIndex = 0;
+  else if(index >= slides.length) currentIndex = slides.length-1;
+  else currentIndex = index;
+  const slideWidth = slides[0].offsetWidth;
+  track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
+}
+function nextSlide(){ showSlide(currentIndex + 1); }
+function prevSlide(){ showSlide(currentIndex - 1); }
+</script>
+
+</body>
+</html>
